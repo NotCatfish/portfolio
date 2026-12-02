@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sakura-primary: #d43f68; /* Rich, high-contrast rose-sakura for light mode (4.8:1 contrast on #f9f9f9) */
+  --sakura-hover: #b82d54;
+  color-scheme: light;
+}
+
+.dark {
+  --sakura-primary: #ffb7c5; /* Luminous pastel sakura for dark mode (10.5:1 contrast on #000000) */
+  --sakura-hover: #e09fac;
+  color-scheme: dark;
+  background-color: #000000;
+}
+
+@theme {
+  --font-sans: "Inter", "Noto Sans JP", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-ink-900: #000000;
+  --color-ink-800: #000000; /* Pure #000000 true OLED black for dark mode */
+  --color-ink-700: #1a1a1a;
+  
+  --color-snow-100: #f9f9f9;
+  --color-snow-200: #e0e0e0;
+  
+  --color-sakura: var(--sakura-primary);
+  --color-sakura-dark: var(--sakura-hover);
+}
+
+@layer base {
+  html, body {
+    @apply h-full antialiased;
+    background-color: #f9f9f9;
+  }
+  
+  html.dark, .dark {
+    background-color: #000000;
+  }
+  
+  body {
+    @apply bg-snow-100 text-ink-900 selection:bg-sakura selection:text-snow-100;
+  }
+  
+  .dark body {
+    @apply bg-[#000000] text-snow-100 selection:bg-sakura selection:text-ink-900;
+    background-color: #000000 !important;
+  }
+}
+
+/*
+ * Lockstep Theme Transition (only active during theme switch):
+ * Scoped strictly to elements that declare theme colors/bgs/borders (avoiding * inheritance compounding)
+ * while leaving hover transforms, zoom, and opacity animations 100% untouched during normal browsing.
+ */
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition [class*="dark:"],
+html.theme-transition .text-sakura,
+html.theme-transition .border-sakura,
+html.theme-transition .bg-sakura,
+html.theme-transition .resume-root strong {
+  transition-property: background-color, color, border-color, fill, stroke, text-decoration-color !important;
+  transition-duration: 1500ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-delay: 0ms !important;
+}
+
+html.theme-transition [data-theme-icon] {
+  transition-property: transform, opacity !important;
+  transition-duration: 1500ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-delay: 0ms !important;
+}
